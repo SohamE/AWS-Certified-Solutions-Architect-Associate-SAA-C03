@@ -35,7 +35,9 @@ AWS compute services for SAA-C03 exam: EC2, Lambda, containers, Auto Scaling, an
 | Reserved (1-3 yr) | Up to 72% | Steady state |
 | Savings Plans | Up to 66% | Flexible commitment |
 | Spot | Up to 90% | Fault-tolerant workloads |
-| Dedicated | None | Compliance, licensing |
+| Dedicated Instances | None | Compliance, licensing, dedicated hardware |
+| Dedicated Host | None | Compliance, licensing, Physical Server |
+| Capacity Reservation | None | Reserve on demand, short term, uninterrupted workload, specific AZ |
 
 ### Placement Groups
 - **Cluster**: Low latency, same AZ
@@ -43,6 +45,22 @@ AWS compute services for SAA-C03 exam: EC2, Lambda, containers, Auto Scaling, an
 - **Partition**: Distributed apps (Hadoop, Kafka)
 
 ---
+
+### Elastic Network Interfaces
+- Logical component in VPC representing **Virtual Network Card**
+- 5 attributes
+   - Primary private IPv4, one or more secondary IPv4
+   - One Elastic IP (IPv4) per private IPv4
+   - One Public IPv4
+   - One or more security groups
+   - A MAC address
+- ENI can be created independently and attached to EC for failover. It's bound to a specific AZ.
+  
+
+### Key Concepts
+- Elastic IPs
+- Elastic Network Interfaces (ENI) & its attributes
+- EC2 Hibernate
 
 ## 2. Auto Scaling
 
