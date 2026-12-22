@@ -135,8 +135,8 @@ AWS compute services for SAA-C03 exam: EC2, Lambda, containers, Auto Scaling, an
 | **Use Cases** | • Cache key normalization<br>• Header manipulation<br>• URL rewrites/redirects<br>• Auth (e.g., JWT) | • Longer, heavier processing<br>• Third-party libraries, AWS SDK<br>• External service calls<br>• File system / request body access |
 ---
 
-*** Note
-- By default, lambda functions is launched outside our VPC, hence it doesn't has access our resources. It runs in AWS managed VPC, hence we don't need to configure it's access to public internet. To make our resources visible to this function we can add our VPC & subnet in the Configuration settings of lamda function, tab named "VPC".
+***Note***
+- By default, lambda functions is launched outside our VPC, hence it doesn't has access our resources. It runs in AWS managed VPC, hence we don't need to configure it's access to public internet. To make our resources visible to this function we can add our _VPC_, _subnet_ & _security groups_ in the Configuration settings of lamda function, tab named "VPC".
 
 ## 5. Container Services
 
