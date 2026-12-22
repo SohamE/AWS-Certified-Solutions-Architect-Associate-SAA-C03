@@ -108,11 +108,35 @@ AWS compute services for SAA-C03 exam: EC2, Lambda, containers, Auto Scaling, an
 2. **Asynchronous**: S3, SNS, EventBridge
 3. **Event Source Mapping**: SQS, Kinesis, DynamoDB Streams
 
+### Performance
+1. Provisioned Start vs Cold Start
+2. SnapStart
+
 ### Pricing
 - $0.20 per 1M requests
 - $0.00001667 per GB-second
 
+## Edge Functions
+- CloudFront functions
+- Lambda@edge functions
+## CloudFront Functions vs Lambda@Edge
+
+| | CloudFront Functions | Lambda@Edge |
+|---|---|---|
+| **Runtime** | JavaScript | Node.js, Python |
+| **Requests/sec** | Millions | Thousands |
+| **Triggers** | Viewer Req/Res | Viewer + Origin Req/Res |
+| **Max Execution** | < 1 ms | 5 – 10 s |
+| **Max Memory** | 2 MB | 128 MB – 10 GB |
+| **Package Size** | 10 KB | 1 – 50 MB |
+| **Network / File System** | No | Yes |
+| **Request Body** | No | Yes |
+| **Pricing** | Free tier, 1/6th of @Edge | No free tier, per request + duration |
+| **Use Cases** | • Cache key normalization<br>• Header manipulation<br>• URL rewrites/redirects<br>• Auth (e.g., JWT) | • Longer, heavier processing<br>• Third-party libraries, AWS SDK<br>• External service calls<br>• File system / request body access |
 ---
+
+*** Note
+- By default, lambda functions is launched outside our VPC, hence it doesn't has access our resources. It runs in AWS managed VPC, hence we don't need to configure it's access to public internet. To make our resources visible to this function we can add our VPC & subnet in the Configuration settings of lamda function, tab named "VPC".
 
 ## 5. Container Services
 
